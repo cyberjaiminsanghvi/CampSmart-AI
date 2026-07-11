@@ -1,0 +1,42 @@
+{
+  "summary": "Full backend (18 pytest tests, all PASS) + frontend e2e (auth, forgot-password, admin user edit, shop->cart->checkout->order) all green. Found and fixed a critical React bug in /app/frontend/src/pages/Admin.jsx where useEffect(load, []) passed a function that returns a Promise, crashing UsersAdmin/OrdersAdmin/CouponsAdmin with 'destroy is not a function'.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/coupons/validate", "issue": "Endpoint requires auth (Depends(get_current_user)) - the review request implies it can be called unauthenticated. Tested with demo_token; works. If unauthenticated public coupon preview is desired, remove auth dependency."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Admin.jsx (UsersAdmin, OrdersAdmin, CouponsAdmin)", "issue": "useEffect(load, []) returns a Promise -> React 'destroy is not a function' crash; UsersAdmin would not render edit/delete buttons.", "selector": "n/a", "priority": "HIGH (FIXED by testing agent)"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Review and adopt the useEffect fix in Admin.jsx (3 occurrences changed from useEffect(load, []) to useEffect(() => { load(); }, [])).",
+    "Decide whether /api/coupons/validate should be public (currently auth-required)."
+  ],
+  "critical_code_review_comments": [
+    "Admin.jsx has a recurring anti-pattern: useEffect(load, []) where load is a function returning a Promise. This silently breaks cleanup in React 18+. Fixed 3 places; please audit any other similar usages added in future.",
+    "/api/coupons/validate is authenticated which is unusual for a coupon preview endpoint.",
+    "All bcrypt hashes verified to be never returned in API responses (good).",
+    "Forgot-password endpoint correctly returns 200 with no demo_token for unregistered emails (no enumeration leak)."
+  ],
+  "updated_files": [
+    "/app/frontend/src/pages/Admin.jsx",
+    "/app/backend/tests/backend_test.py",
+    "/app/memory/test_credentials.md (NOT modified - still empty, see action item)"
+  ],
+  "success_rate": {"backend": "100% (18/18)", "frontend": "100% of critical flows after fix"},
+  "test_credentials": "Admin: admin@campsmart.ai / Admin@123; Demo customer: demo@campsmart.ai / Demo@123 (restored after reset round-trip)",
+  "seed_data_creation": "Each TestAdminUserCrud test creates a test_<uuid>@example.com user via /api/auth/register and deletes it via /api/admin/users/{id} in the same test. No leftover seed data.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test file at /app/backend/tests/backend_test.py - 18 tests covering health, auth, forgot/reset password, admin CRUD, coupons, cart/checkout, reviews, AI chat. Run: pytest /app/backend/tests/backend_test.py -v. Demo password is restored to Demo@123 at end of test_reset_password_round_trip. Frontend Admin.jsx useEffect bug has been fixed.",
+  "rca of the issue": "RCA: useEffect(load, []) where load = () => api.get(...).then(...). The arrow function returns the Promise from .then(), which React interprets as a cleanup function. On unmount React tries Promise.destroy() and throws 'destroy is not a function', error-boundary catches it and crashes UsersAdmin. Fix: wrap in useEffect(() => { load(); }, []) so the effect returns undefined."
+}

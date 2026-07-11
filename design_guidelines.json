@@ -1,0 +1,96 @@
+{
+  "project_name": "CampSmart AI",
+  "theme_and_archetype": {
+    "theme": "light",
+    "archetype": "1 - Organic & Earthy",
+    "rationale": "Perfect fit for an outdoor gear brand. Evokes groundedness, trust, and physical reality. Avoids clinical white/grey SaaS looks in favor of natural Sand Beige and Forest Green."
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Cabinet Grotesk",
+      "body": "Manrope",
+      "mono": "JetBrains Mono"
+    },
+    "rules": {
+      "h1": "text-5xl sm:text-6xl tracking-tight leading-none font-black",
+      "h2": "text-3xl sm:text-4xl tracking-tight leading-none font-bold",
+      "h3": "text-xl sm:text-2xl font-bold",
+      "body": "text-base leading-relaxed text-[#2C221C]",
+      "labels": "text-xs tracking-[0.2em] uppercase font-bold text-[#4A3B32]"
+    }
+  },
+  "color_palette": {
+    "background_primary": "#F4F1EA",
+    "background_secondary": "#FFFFFF",
+    "primary": "#2C5F2D",
+    "primary_hover": "#1E4320",
+    "primary_foreground": "#FFFFFF",
+    "secondary": "#4A3B32",
+    "secondary_hover": "#362A24",
+    "secondary_foreground": "#FFFFFF",
+    "accent": "#D97757",
+    "muted": "#E5E0D8",
+    "border": "#D5CFC4",
+    "text_main": "#2C221C",
+    "text_muted": "#5C5046"
+  },
+  "layout_and_spacing": {
+    "grid_strategy": "Storefront uses MODE A (Tetris Grid) with aggressive asymmetry and generous p-8 to p-16 spacing. Admin uses MODE B (Control Room Grid) with tight gap-4 and functional density.",
+    "container_corners": "rounded-sm",
+    "borders": "1px solid #D5CFC4 for grid exposure. Do not rely on soft shadows."
+  },
+  "components_strategy": {
+    "buttons": "Flat solid background with sharp corners (rounded-sm). Primary buttons in Forest Green (#2C5F2D) with explicit hover states.",
+    "cards": "Cardless design or flat Sand Beige/White with 1px border. No muddy shadows.",
+    "navigation": "Crystal Glassmorphism (bg-white/70 backdrop-blur-xl border-b border-white/20) for sticky storefront header.",
+    "admin_dashboard": "Dense, functional layout. Use pure HTML/Tailwind for structural layout, heavily customize Shadcn for interactive logic (tables, selects).",
+    "icons": "lucide-react",
+    "testing_attributes": "All interactive elements MUST have data-testid attributes (e.g., data-testid='add-to-cart-button')"
+  },
+  "media_and_images": {
+    "hero_banner": [
+      {
+        "url": "https://images.unsplash.com/photo-1470246973918-29a93221c455?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwxfHxjYW1waW5nJTIwdGVudCUyMGZvcmVzdHxlbnwwfHx8fDE3ODIzNTMyMzl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Immersive night forest camping tent - Use with max bg-black/40 overlay.",
+        "category": "hero"
+      }
+    ],
+    "featured_categories": [
+      {
+        "url": "https://images.pexels.com/photos/7832246/pexels-photo-7832246.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Daytime forest camping scene for Tents category",
+        "category": "category_tents"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1501555088652-021faa106b9b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwyfHxoaWtpbmclMjBiYWNrcGFja3xlbnwwfHx8fDE3ODIzNTMyMzl8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Person hiking with yellow backpack for Backpacks category",
+        "category": "category_backpacks"
+      }
+    ],
+    "about_and_blog": [
+      {
+        "url": "https://images.unsplash.com/photo-1555337159-d399aaa99955?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwxfHxjYW1waW5nJTIwZ2VhciUyMGZsYXRsYXl8ZW58MHx8fHwxNzgyMzUzMjM5fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Camping gear flatlay",
+        "category": "about_gear"
+      },
+      {
+        "url": "https://images.pexels.com/photos/5064933/pexels-photo-5064933.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "description": "Hiker in forest",
+        "category": "blog_lifestyle"
+      }
+    ]
+  },
+  "motion_and_interactions": {
+    "scrolling": "Implement standard scrolling or Lenis if custom momentum is desired. Micro-interactions on product hover.",
+    "hover_states": "Elevate slightly (-translate-y-1) and change border/text colors explicitly.",
+    "accessibility": "Ensure text contrast meets APCA/WCAG standards against Sand Beige background."
+  },
+  "specific_instructions_to_main_agent": [
+    "Do NOT use pure Inter for headings; stick to Cabinet Grotesk or a similar strong sans.",
+    "Apply data-testid to every interactive element using kebab-case role-based naming.",
+    "Admin routes should avoid excessive 'SaaS Blue' and stick to the organic theme (Greens, Browns, Beige).",
+    "Hero image must not be drowned in a solid black overlay. Use bg-black/30 or gradient to transparent.",
+    "Use Shadcn Drawer for the Shopping Cart and a floating action button for the AI Assistant.",
+    "Build the UI focusing on physical reality and tactile feedback, using 1px borders rather than soft fuzzy shadows."
+  ]
+}
